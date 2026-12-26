@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dexterous Hand Studio · 从指节到整手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"PingFang SC",sans-serif;color:#112e41;background:#f4f8f9}header,section,footer{width:min(1180px,90%);margin:auto}a{color:#006f68;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}header{padding:19px 0;border-bottom:1px solid #cddde1}b{font-size:19px}small{font:600 13px Menlo,monospace;letter-spacing:1.5px;color:#087467}
+section{padding:60px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.045em;line-height:1.2;margin:20px 0}h2{font-size:clamp(26px,3vw,39px);line-height:1.3;margin:12px 0 24px}em{color:#087c74;font-style:normal}p{color:#496273;max-width:44em;margin:10px 0 20px}
+.hero,.pair{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}.hero img,video{width:100%;border-radius:16px}.actions{justify-content:start;gap:12px}.actions a{padding:11px 19px;border-radius:7px;border:1px solid #bed1d5}.actions a:first-child{background:#006e65;color:white}
+.band{background:white}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}.flow article{border-top:2px solid #07786e;padding-top:14px}.flow p{font-size:15px}h3{font-size:20px;margin:7px 0}details{margin-top:24px;border-block:1px solid #bfd3d8;padding:14px 0}summary{cursor:pointer;font-weight:600}
+#demo{width:min(1500px,96%)}iframe{width:100%;height:clamp(830px,90dvh,1060px);border:1px solid #c6d9df;border-radius:14px;background:white}code{font:14px/1.8 Menlo,monospace;overflow-wrap:anywhere}blockquote{background:#103146;color:#ecf6f7;padding:24px;margin:20px 0;border-radius:9px}.links a{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #dce4e6;gap:10px}footer{padding:30px 0;font-size:14px}.pair{align-items:start}#demo h2,#demo p,#demo>small{margin-left:2%}button{cursor:pointer;border:1px solid #89abba;background:none;color:white;padding:6px 10px;border-radius:5px}
+@media(max-width:850px){.hero,.pair,.flow{display:block}section{padding:30px 0}header,nav{gap:10px 16px;font-size:14px}iframe{height:90dvh}.hero img,video{margin-top:20px}.flow article{padding-top:10px}.links{margin-top:28px}}
+</style>
+<header><b><em>DH /</em> Dexterous Hand Studio</b><nav><a href="#how">技能原理</a><a href="#demo">DH16 专题</a><a href="#files">资源中心</a><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio">GitHub ↗</a></nav></header>
+<section class="hero"><div><small>CODEX SKILL　 /　灵巧手工程设计</small><h1>从一根手指<br>到<em>整手协同运动</em></h1>
+<p>把零件编号、关节轴和工程图连起来。改一段轴距，重建整手，再检查指尖还剩多少间隙。</p>
+<div class="actions"><a href="#how">了解五步流程 ↓</a><a href="sample/output/index.html">操作数字样件 ↗</a></div></div><img src="sample/open.png" alt="DH16 张开姿态"></section>
+<div class="band"><section id="how"><small>01 / WORKFLOW</small><h2>什么时候使用这个 Skill？</h2>
+<p>从产品名录选择要复原的总成，依据现有 CAD 编排装配，或从参数出发验证一处结构改动。遇到资料缺口，单独保留待测项。</p>
+<div class="flow">
+<article><small>01</small><h3>选型</h3><p>确认左右手、版本和证据，锁定功能总成与交付范围。</p><a href="sample/choose.html">打开范围选择表 ↗</a></article>
+<article><small>02</small><h3>建模</h3><p>从掌架定位每根手指。用同一份实例表生成实体和关节树。</p><a href="sample/output/hand.step" download>整手 STEP ↓</a></article>
+<article><small>03</small><h3>拆装</h3><p>从指根装到指尖，用爆炸视图区分叉耳、舌片和销轴。</p><a href="#demo">查看动作 ↓</a></article>
+<article><small>04</small><h3>出图</h3><p>检查主视、左视、剖面与孔表，从实例号追到零件图。</p><a href="sample/output/atlas.pdf">15 页图册 ↗</a></article>
+<article><small>05</small><h3>评审</h3><p>读回模型和图纸，抽样检查相交。批量前请用户验收样件。</p><a href="sample/drawing-review.json">查阅独立审图记录 ↗</a></article>
+</div>
+<details><summary>技能文件怎样分工？</summary>
+<p><code>SKILL.md</code> 判断工作路线。<code>flow.py</code> 管名录、选样、复审和批量记录。<code>hand.py</code> 生成 DH16 实体与关节树。<code>check_hand.py</code> 比较关节变换并计算实体干涉。<code>atlas.py</code> 调用投影、标注和 DWG 工具。<code>hand.html</code> 驱动浏览器操作，<code>film.py</code> 据此导出视频。</p><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio/tree/main/.agents/skills/dexterous-hand-studio">查看全部技能文件 ↗</a></details>
+</section></div>
+<section id="demo"><small>02 / CASE STUDY</small><h2>DH16 · 五指右手</h2><p>先点「对指」，转到侧面看拇指如何靠近食指。点选零件即可打开对应图纸。<a href="sample/output/index.html">独立打开装配台 ↗</a></p>
+<iframe title="DH16 工作台" src="sample/output/index.html" loading="lazy"></iframe>
+</section>
+<div class="band"><section class="pair"><div><small>03 / DESIGN NOTES</small><h2>看着合拢，真的能装吗？</h2>
+<p>初版指尖外壳和叉耳重叠约 41.46 mm³。把外壳起点从距轴心 4 mm 调到 7 mm，再沿零位到目标姿态重新抽样。</p>
+<p>初版对指时指尖彼此穿入。将食指与拇指的目标角度缩至初版的 90%，末端实体间隙变为 1.089 mm。这个距离只描述数字模型，不能据此推断抓力。</p>
+<p>先读 <a href="sample/output/drawings/F39.pdf">F39 近节图</a> 的 39 mm 轴距，再沿 A-A 剖面看叉口。销轴与孔的名义直径分别为 3 和 3.2 mm，候选公差下的直径间隙为 0.13 至 0.27 mm。</p></div>
+<video controls muted playsinline preload="none" poster="sample/explode.png" src="sample/output/demo.mp4"></video></section></div>
+<section id="files" class="pair"><div><small>04 / RESOURCES</small><h2>在 Codex 复用</h2>
+<p>从 GitHub 下载完整仓库，保留隐藏的 .agents 目录。用 Codex 打开项目，按需要准备 Python、FreeCAD 和浏览器。</p>
+<blockquote><code id="ask">$dexterous-hand-studio 复制 sample/right.json，把食指近节加长 2 mm。在新目录重建右手，检查对指间隙和干涉，列出需要更新的图号。</code><br><button onclick="navigator.clipboard.writeText(document.querySelector('#ask').textContent).then(()=>this.textContent='已复制').catch(()=>this.textContent='请手动复制')">复制示例指令</button></blockquote><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio#readme">查看说明和依赖 ↗</a></div>
+<div class="links">
+<a href="sample/output/hand.step" download>整手 CAD <span>STEP ↓</span></a><a href="sample/output/hand.FCStd" download>分件实体 <span>FreeCAD ↓</span></a><a href="sample/output/atlas.pdf">零件参考图 <span>A3 · PDF ↗</span></a><a href="sample/cad.zip" download>15 套零件图 <span>DWG / DXF / PDF ↓</span></a><a href="sample/robot.zip" download>关节树与网格 <span>URDF / STL ↓</span></a><a href="sample/output/BOM.csv" download>实例清单 <span>CSV ↓</span></a><a href="sample/output/demo.mp4" download>拆装与运动 <span>MP4 ↓</span></a><a href="sample/output/verification.json">49 个姿态的检查记录 <span>JSON ↗</span></a></div></section>
+<footer>DH16 · 原创运动学样件，未进行实物试装。<a href="NOTICE.md">参考来源与许可 ↗</a></footer>
+</html>
