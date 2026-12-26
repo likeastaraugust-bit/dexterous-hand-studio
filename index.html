@@ -11,32 +11,32 @@ section{padding:60px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,5vw,70px);let
 </style>
 <header><b><em>DH /</em> Dexterous Hand Studio</b><nav><a href="#how">技能原理</a><a href="#demo">DH16 专题</a><a href="#files">资源中心</a><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio">GitHub ↗</a></nav></header>
 <section class="hero"><div><small>CODEX SKILL　 /　灵巧手工程设计</small><h1>从一根手指<br>到<em>整手协同运动</em></h1>
-<p>把零件编号、关节轴和工程图连起来。改一段轴距，重建整手，再检查指尖还剩多少间隙。</p>
-<div class="actions"><a href="#how">了解五步流程 ↓</a><a href="sample/output/index.html">操作数字样件 ↗</a></div></div><img src="sample/open.png" alt="DH16 张开姿态"></section>
+<p>把零件编号、关节轴和工程图连起来。用六组无刷驱动推演十六个关节的运动，再从实体模型测出指尖间隙。</p>
+<div class="actions"><a href="#how">了解五步流程 ↓</a><a href="v2/index.html">操作六路驱动样件 ↗</a></div></div><img src="v2/cover.jpg" alt="DH16 手背压盖与六路驱动舱分解"></section>
 <div class="band"><section id="how"><small>01 / WORKFLOW</small><h2>什么时候使用这个 Skill？</h2>
 <p>从产品名录选择要复原的总成，依据现有 CAD 编排装配，或从参数出发验证一处结构改动。遇到资料缺口，单独保留待测项。</p>
 <div class="flow">
 <article><small>01</small><h3>选型</h3><p>确认左右手、版本和证据，锁定功能总成与交付范围。</p><a href="sample/choose.html">打开范围选择表 ↗</a></article>
-<article><small>02</small><h3>建模</h3><p>从掌架定位每根手指。用同一份实例表生成实体和关节树。</p><a href="sample/output/hand.step" download>整手 STEP ↓</a></article>
+<article><small>02</small><h3>建模</h3><p>从掌架定位每根手指。用同一份实例表生成实体和关节树。</p><a href="v2/DH16-R2.step" download>带驱动 STEP ↓</a></article>
 <article><small>03</small><h3>拆装</h3><p>从指根装到指尖，用爆炸视图区分叉耳、舌片和销轴。</p><a href="#demo">查看动作 ↓</a></article>
 <article><small>04</small><h3>出图</h3><p>检查主视、左视、剖面与孔表，从实例号追到零件图。</p><a href="sample/output/atlas.pdf">15 页图册 ↗</a></article>
 <article><small>05</small><h3>评审</h3><p>读回模型和图纸，抽样检查相交。批量前请用户验收样件。</p><a href="sample/drawing-review.json">查阅独立审图记录 ↗</a></article>
 </div>
 <details><summary>技能文件怎样分工？</summary>
-<p><code>SKILL.md</code> 判断工作路线。<code>flow.py</code> 管名录、选样、复审和批量记录。<code>hand.py</code> 生成 DH16 实体与关节树。<code>check_hand.py</code> 比较关节变换并计算实体干涉。<code>atlas.py</code> 调用投影、标注和 DWG 工具。<code>hand.html</code> 驱动浏览器操作，<code>film.py</code> 据此导出视频。</p><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio/tree/main/.agents/skills/dexterous-hand-studio">查看全部技能文件 ↗</a></details>
+<p><code>SKILL.md</code> 判断工作路线。<code>flow.py</code> 管名录、选样、复审和批量记录。<code>hand.py</code> 生成 DH16 实体与关节树。<code>check_hand.py</code> 比较关节变换并计算实体干涉。<code>atlas.py</code> 调用投影、标注和 DWG 工具。<code>hand.html</code> 驱动浏览器操作，<code>film.py</code> 据此导出原版视频。<code>tools/</code> 负责手背驱动、演示姿态、实体复核和高清成片。</p><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio/tree/main/.agents/skills/dexterous-hand-studio">查看全部技能文件 ↗</a></details>
 </section></div>
-<section id="demo"><small>02 / CASE STUDY</small><h2>DH16 · 五指右手</h2><p>先点「对指」，转到侧面看拇指如何靠近食指。点选零件即可打开对应图纸。<a href="sample/output/index.html">独立打开装配台 ↗</a></p>
-<iframe title="DH16 工作台" src="sample/output/index.html" loading="lazy"></iframe>
+<section id="demo"><small>02 / CASE STUDY</small><h2>DH16 R2 · 手背里的六路驱动</h2><p>先点「电机特写」，看卷线轮两侧的支承。再点「透视走线」，选第 04 路跟踪食指。六套机组按目录外形占位，尚未实装。<br><a href="v2/index.html">独立打开驱动实验台 ↗</a>　<a href="sample/output/index.html">对照 R1 无驱动版本 ↗</a></p>
+<iframe title="DH16 R2 驱动工作台" src="v2/index.html" allowfullscreen loading="lazy"></iframe>
 </section>
 <div class="band"><section class="pair"><div><small>03 / DESIGN NOTES</small><h2>看着合拢，真的能装吗？</h2>
-<p>初版指尖外壳和叉耳重叠约 41.46 mm³。把外壳起点从距轴心 4 mm 调到 7 mm，再沿零位到目标姿态重新抽样。</p>
+<p>六组 Ø10 × 51 mm 候选机组能排进手背，减速器到内侧支承却只余 1.2 mm。要先核对真实轴端，验证独立支承、腱绳回位和温升，再判断能否装机。<a href="v2/drive.pdf">读三页驱动图解 ↗</a></p>
 <p>初版对指时指尖彼此穿入。将食指与拇指的目标角度缩至初版的 90%，末端实体间隙变为 1.089 mm。这个距离只描述数字模型，不能据此推断抓力。</p>
 <p>先读 <a href="sample/output/drawings/F39.pdf">F39 近节图</a> 的 39 mm 轴距，再沿 A-A 剖面看叉口。销轴与孔的名义直径分别为 3 和 3.2 mm，候选公差下的直径间隙为 0.13 至 0.27 mm。</p></div>
-<video controls muted playsinline preload="none" poster="sample/explode.png" src="sample/output/demo.mp4"></video></section></div>
+<video controls muted playsinline preload="none" poster="v2/cover.jpg" src="v2/demo.mp4"></video></section></div>
 <section id="files" class="pair"><div><small>04 / RESOURCES</small><h2>在 Codex 复用</h2>
 <p>从 GitHub 下载完整仓库，保留隐藏的 .agents 目录。用 Codex 打开项目，按需要准备 Python、FreeCAD 和浏览器。</p>
 <blockquote><code id="ask">$dexterous-hand-studio 复制 sample/right.json，把食指近节加长 2 mm。在新目录重建右手，检查对指间隙和干涉，列出需要更新的图号。</code><br><button onclick="navigator.clipboard.writeText(document.querySelector('#ask').textContent).then(()=>this.textContent='已复制').catch(()=>this.textContent='请手动复制')">复制示例指令</button></blockquote><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio#readme">查看说明和依赖 ↗</a></div>
-<div class="links">
-<a href="sample/output/hand.step" download>整手 CAD <span>STEP ↓</span></a><a href="sample/output/hand.FCStd" download>分件实体 <span>FreeCAD ↓</span></a><a href="sample/output/atlas.pdf">零件参考图 <span>A3 · PDF ↗</span></a><a href="sample/cad.zip" download>15 套零件图 <span>DWG / DXF / PDF ↓</span></a><a href="sample/robot.zip" download>关节树与网格 <span>URDF / STL ↓</span></a><a href="sample/output/BOM.csv" download>实例清单 <span>CSV ↓</span></a><a href="sample/output/demo.mp4" download>拆装与运动 <span>MP4 ↓</span></a><a href="sample/output/verification.json">49 个姿态的检查记录 <span>JSON ↗</span></a></div></section>
+<div class="links"><h3>R2 · 驱动评审</h3><a href="v2/DH16-R2.step" download>含驱动整手 · 99 件 <span>STEP ↓</span></a><a href="v2/drive.pdf">驱动图解 <span>3 页 · A3 ↗</span></a><a href="v2/interfaces.dxf" download>驱动接口 <span>DXF 2018 ↓</span></a><a href="v2/robot.zip" download>六路联动关节树 <span>URDF / STL ↓</span></a><a href="v2/BOM.csv" download>含驱动实例清单 <span>CSV ↓</span></a><a href="v2/demo.mp4" download>34 秒高清演示 <span>1080p · MP4 ↓</span></a><a href="v2/pose-check.json">动作与道具间隙 <span>JSON ↗</span></a><a href="v2/audit.json">独立模型复核 <span>JSON ↗</span></a><a href="https://github.com/likeastaraugust-bit/dexterous-hand-studio/blob/main/v2/engineering.md">选型依据与试验计划 <span>GitHub ↗</span></a><h3 style="margin-top:34px">R1 · 原版结构与指节图纸</h3>
+<a href="sample/output/hand.step" download>原版整手 CAD <span>STEP ↓</span></a><a href="sample/output/hand.FCStd" download>分件实体 <span>FreeCAD ↓</span></a><a href="sample/output/atlas.pdf">零件参考图 <span>A3 · PDF ↗</span></a><a href="sample/cad.zip" download>15 套零件图 <span>DWG / DXF / PDF ↓</span></a><a href="sample/robot.zip" download>关节树与网格 <span>URDF / STL ↓</span></a><a href="sample/output/BOM.csv" download>实例清单 <span>CSV ↓</span></a><a href="sample/output/demo.mp4" download>拆装与运动 <span>MP4 ↓</span></a><a href="sample/output/verification.json">49 个姿态的检查记录 <span>JSON ↗</span></a></div></section>
 <footer>DH16 · 原创运动学样件，未进行实物试装。<a href="NOTICE.md">参考来源与许可 ↗</a></footer>
 </html>
